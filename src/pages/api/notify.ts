@@ -109,6 +109,8 @@ export const POST: APIRoute = async (context) => {
       try {
         let success = false;
         const resendApiKey = getEnvVar(context, 'RESEND_API_KEY');
+        const emailFrom = getEnvVar(context, 'EMAIL_FROM') || 'Mauricio Correa <notificaciones@updates.maurouix.com>';
+        const emailBcc = getEnvVar(context, 'EMAIL_BCC') ?? 'maocorrea.d@gmail.com';
         if (resendApiKey) {
           const resendResponse = await fetch('https://api.resend.com/emails', {
             method: 'POST',
@@ -117,9 +119,9 @@ export const POST: APIRoute = async (context) => {
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              from: 'Mauricio Correa <notificaciones@updates.maurouix.com>',
+              from: emailFrom,
               to: notif.toEmail,
-              bcc: 'maocorrea.d@gmail.com',
+              ...(emailBcc && { bcc: emailBcc }),
               subject: `Renovación de ${notif.domain || getServiceTypeLabel(notif.serviceType)} en ${notif.daysUntil} días`,
               html: emailHtml,
             }),
