@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import node from "@astrojs/node";
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration as AstroPWA } from "@vite-pwa/astro";
 
 export default defineConfig({
   adapter: node({
@@ -38,7 +38,7 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      generateSW: {
         navigateFallback: null,
         // Never cache HTML — pages are SSR and must always come from the server
         globPatterns: ["**/*.{css,js,svg,png,ico,txt}"],
